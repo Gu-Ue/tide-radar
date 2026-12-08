@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091719">
+  <link rel="icon" href="data:,">
+  <title>Tide Radar — pre-token protocols ranked by implied value</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Tide Radar</div>
+      <div class="snapshot"><span class="snapshot-dot" aria-hidden="true"></span>Frozen snapshot <time id="snapshot-date"></time></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="tide-line" aria-hidden="true"></span> Pre-token protocol ranking</div>
+        <h1 id="title">Tide <span>Radar</span></h1>
+        <p>DefiLlama’s snapshot records no token for ranked protocols. Its record may be incomplete.</p>
+        <p class="formula"><strong>Implied value</strong> <span id="formula"></span></p>
+      </div>
+      <div class="scope" aria-hidden="true"><i></i><b></b><span></span></div>
+    </section>
+
+    <dl class="metrics" aria-label="Snapshot metrics">
+      <div><dt>Protocols scanned</dt><dd id="protocol-count"></dd></div>
+      <div><dt>Record no token</dt><dd id="pre-token-count"></dd></div>
+      <div><dt>Watchlist covered</dt><dd id="watchlist-count"></dd></div>
+      <div class="metric-value"><dt>Top implied value</dt><dd id="top-value"></dd></div>
+      <div class="metric-value"><dt>Median implied value</dt><dd id="median-value"></dd></div>
+    </dl>
+
+    <section class="chart-panel" id="chart-panel" aria-labelledby="chart-title">
+      <div class="chart-heading">
+        <h2 id="chart-title">Leading implied values</h2>
+        <span class="chart-key"><i aria-hidden="true"></i> USD · top 10 in view</span>
+      </div>
+      <div id="chart" class="chart-grid"></div>
+    </section>
+
+    <section class="board" aria-label="Protocol board">
+      <div class="board-top">
+        <div class="tabs" role="group" aria-label="Board view">
+          <button type="button" data-view="ranked" aria-pressed="true">All ranked <span id="tab-ranked-count"></span></button>
+          <button type="button" data-view="watchlist" aria-pressed="false">Watchlist only <span id="tab-watchlist-count"></span></button>
+          <button type="button" data-view="live" aria-pressed="false">Already trading <span id="tab-live-count"></span></button>
+        </div>
+        <span class="results" id="result-count" role="status" aria-live="polite"></span>
+      </div>
+
+      <form id="filters" class="filters" aria-label="Filter and sort protocols">
+        <label class="field search-field">
+          <span>Search</span>
+          <span class="search-input"><i aria-hidden="true"></i><input id="search" type="search" placeholder="Name or slug" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></span>
+        </label>
+        <label class="field"><span>Category</span><select id="category"><option value="">All categories</option></select></label>
+        <label class="field"><span>Chain</span><select id="chain"><option value="">All chains</option></select></label>
+        <label class="field"><span>Min. TVL</span><select id="min-tvl">
+          <option value="0">Any TVL</option>
+          <option value="10000000">$10M</option>
+          <option value="25000000">$25M</option>
+          <option id="floor-option" value="50000000">$50M</option>
+          <option value="100000000">$100M</option>
+          <option value="250000000">$250M</option>
+          <option value="1000000000">$1B</option>
+        </select></label>
+        <label class="field"><span>Sort by</span><select id="sort"></select></label>
+      </form>
+
+      <p class="reference-note" id="reference-note" hidden>Already trading — not ranked. Market caps shown here come from the same DefiLlama snapshot.</p>
+      <div class="table-wrap">
+        <table aria-label="Protocols" id="protocol-table">
+          <thead id="board-head"></thead>
+          <tbody id="board-body"></tbody>
+        </table>
+        <div class="empty" id="empty-state" hidden>
+          <strong>No matching protocols</strong>
+          <button type="button" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+      <footer class="board-footer"><span id="coverage-note"></span><span>Age is measured from DefiLlama’s first listing date.</span></footer>
+    </section>
+    <noscript>Tide Radar needs JavaScript to display the snapshot.</noscript>
+  </main>
+
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-top">
+      <span class="eyebrow" id="drawer-rank"></span>
+      <button type="button" id="close-drawer" class="close-drawer" aria-label="Close protocol details" aria-keyshortcuts="Escape" autofocus>×</button>
+    </div>
+    <div class="drawer-content" id="drawer-content"></div>
+  </dialog>
+
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
