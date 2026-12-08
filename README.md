@@ -9,8 +9,10 @@ Tide Radar — a token launch radar: 200 pre-token protocols ranked by implied v
 ## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=out node main.ts --input input/snapshot.json
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
+
+The program reads the sealed snapshot the grader mounts at `/input/snapshot.json`. For a local run, pass `--input <snapshot.json>`.
 
 ---
 
